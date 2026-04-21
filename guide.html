@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Friendship Fingerprint — Archetype Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #F7F2EB;
+    --warm-linen: #EDE4D8;
+    --soft-clay: #C9A98A;
+    --deep-umber: #3D2C24;
+    --sage: #8D9E8A;
+    --pale-blush: #E4C8C0;
+    --antique-gold: #C4A25A;
+    --charcoal: #2C2A28;
+  }
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep-umber);
+    background: var(--parchment);
+    line-height: 1.65;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page { page-break-after: always; padding: 8mm 0; }
+  .page:last-child { page-break-after: auto; }
+
+  h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; color: var(--deep-umber); }
+
+  /* Cover */
+  .cover { text-align: center; padding-top: 60mm; }
+  .cover-eyebrow {
+    font-size: 9pt; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--soft-clay); margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 42pt; line-height: 1.05; font-style: italic; font-weight: 300;
+    margin-bottom: 14px;
+  }
+  .cover .subtitle {
+    font-family: 'Cormorant Garamond', serif; font-size: 16pt; font-style: italic;
+    color: var(--soft-clay); margin-bottom: 42px;
+  }
+  .cover-ornament {
+    width: 60px; height: 1px; background: var(--antique-gold);
+    margin: 36px auto;
+  }
+  .cover .brand {
+    font-size: 10pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--deep-umber); margin-top: 60mm;
+  }
+
+  /* Intro */
+  .intro h2 { font-size: 28pt; font-style: italic; margin-bottom: 20px; }
+  .intro p { margin-bottom: 12px; max-width: 75%; }
+  .intro .five-list {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    margin: 32px 0;
+  }
+  .intro .five-list div {
+    text-align: center; padding: 14px 6px;
+    border-top: 2px solid var(--antique-gold);
+    font-family: 'Cormorant Garamond', serif; font-size: 13pt; font-style: italic;
+  }
+
+  /* Archetype page */
+  .arch-page { padding-top: 6mm; }
+  .arch-eyebrow {
+    font-size: 9pt; letter-spacing: 0.26em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .arch-name { font-size: 36pt; line-height: 1; font-style: italic; font-weight: 300; margin-bottom: 8px; }
+  .arch-tagline {
+    font-family: 'Cormorant Garamond', serif; font-size: 14pt; font-style: italic;
+    margin-bottom: 18px;
+  }
+  .arch-summary {
+    font-size: 10.5pt; line-height: 1.7; margin-bottom: 18px;
+    padding: 14px 18px; border-left: 2px solid var(--antique-gold);
+  }
+  .section-title {
+    font-family: 'DM Sans', sans-serif; font-size: 8.5pt;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--deep-umber); margin: 14px 0 6px; font-weight: 500;
+  }
+  ul { list-style: none; padding: 0; }
+  ul li {
+    padding: 3px 0 3px 16px; position: relative; font-size: 10pt;
+  }
+  ul li::before {
+    content: "·"; position: absolute; left: 2px; top: -2px;
+    color: var(--antique-gold); font-size: 18pt; line-height: 1;
+  }
+  .invitation {
+    margin: 18px 0 10px; padding: 14px 18px;
+    background: var(--warm-linen);
+    font-family: 'Cormorant Garamond', serif; font-size: 13pt; font-style: italic;
+    text-align: center;
+  }
+  .prompts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .prompt-card {
+    padding: 10px 12px; border: 1px solid var(--soft-clay);
+    font-size: 9.5pt;
+  }
+  .prompt-label {
+    font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--soft-clay); margin-bottom: 6px;
+  }
+  .action {
+    margin-top: 12px; padding: 12px 14px; background: var(--pale-blush);
+    font-size: 10pt;
+  }
+  .action-label {
+    font-size: 8pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--deep-umber); margin-bottom: 6px; font-weight: 500;
+  }
+
+  /* Per-archetype accents */
+  .arch-AC .arch-name, .arch-AC .arch-eyebrow { color: #B8776A; }
+  .arch-AC .arch-summary { background: #f9efed; }
+  .arch-AM .arch-name, .arch-AM .arch-eyebrow { color: #8E7AA0; }
+  .arch-AM .arch-summary { background: #f3f0f7; }
+  .arch-MI .arch-name, .arch-MI .arch-eyebrow { color: #5F7A5C; }
+  .arch-MI .arch-summary { background: #edf2ed; }
+  .arch-EX .arch-name, .arch-EX .arch-eyebrow { color: #9A7C2F; }
+  .arch-EX .arch-summary { background: #f7f2e5; }
+  .arch-AN .arch-name, .arch-AN .arch-eyebrow { color: #8B5A48; }
+  .arch-AN .arch-summary { background: #f3ece9; }
+
+  /* Connections */
+  .connect h2 { font-size: 28pt; font-style: italic; margin-bottom: 8px; }
+  .connect .lead {
+    font-family: 'Cormorant Garamond', serif; font-size: 14pt; font-style: italic;
+    color: var(--soft-clay); margin-bottom: 24px;
+  }
+  .pair {
+    margin-bottom: 18px; padding: 14px 16px;
+    border-left: 3px solid var(--antique-gold);
+    background: #fbf7f1;
+  }
+  .pair-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 16pt; font-style: italic;
+    margin-bottom: 8px;
+  }
+  .pair-body { font-size: 10pt; line-height: 1.6; }
+  .friction-note {
+    margin-top: 22px; padding: 14px 16px; background: var(--warm-linen);
+    font-size: 10pt;
+  }
+
+  /* Closing */
+  .close { text-align: center; padding-top: 50mm; }
+  .close h2 { font-size: 32pt; font-style: italic; font-weight: 300; margin-bottom: 16px; }
+  .close p { max-width: 80%; margin: 0 auto 14px; font-size: 11pt; }
+  .close .cta {
+    display: inline-block; margin: 18px 8px; padding: 12px 24px;
+    font-size: 10pt; letter-spacing: 0.18em; text-transform: uppercase;
+    border: 1.5px solid var(--deep-umber); color: var(--deep-umber);
+    text-decoration: none;
+  }
+  .close .cta.primary { background: var(--deep-umber); color: var(--parchment); }
+  .close .brand {
+    margin-top: 40mm; font-size: 9pt; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--soft-clay);
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="page cover">
+  <div class="cover-eyebrow">Sisterhood OS Presents</div>
+  <h1>The Friendship<br>Fingerprint</h1>
+  <div class="subtitle">A field guide to the five archetypes<br>and how we meet each other</div>
+  <div class="cover-ornament"></div>
+  <div class="brand">By Sophia Fox · sisterhoodos.com</div>
+</section>
+
+<!-- INTRO -->
+<section class="page intro">
+  <h2>Five ways women love each other.</h2>
+  <p>There is no bad archetype here. Only honest ones.</p>
+  <p>Each of us moves through friendship with a default gesture — a way we show up, a way we withhold, a way we ask to be known. This guide maps five of those gestures, so you can see yourself clearly and meet the women in your life with more honesty.</p>
+  <p>Read your own archetype first. Then read the one you keep clashing with. The real work of sisterhood lives in the space between.</p>
+  <div class="five-list">
+    <div>The Abundance<br>Creator</div>
+    <div>The Abundance<br>Magnet</div>
+    <div>The<br>Mirror</div>
+    <div>The<br>Expander</div>
+    <div>The<br>Anchor</div>
+  </div>
+  <p style="font-size: 10pt; color: var(--soft-clay); font-style: italic; margin-top: 16px;">Take the free quiz at sisterhoodos.github.io/friendship-quiz to discover your primary and secondary archetype.</p>
+</section>
+
+<!-- ABUNDANCE CREATOR -->
+<section class="page arch-page arch-AC">
+  <div class="arch-eyebrow">Archetype One</div>
+  <h1 class="arch-name">The Abundance Creator</h1>
+  <div class="arch-tagline">You are a woman who loves by doing.</div>
+  <div class="arch-summary">Your instinct is to give before you're even asked — to make sure everyone is held, seen, and cared for. The world opens when you walk into it. The question is whether you've left any room for yourself inside the door.</div>
+
+  <div class="section-title">Your Core Strengths</div>
+  <ul>
+    <li>Generous and deeply thoughtful in the way you care</li>
+    <li>Creates warmth, safety, and connection wherever you go</li>
+    <li>Remembers the details, follows up, shows up often before others think to</li>
+    <li>Emotionally available and genuinely invested in others' wellbeing</li>
+    <li>A natural connector who makes people feel like they truly matter</li>
+  </ul>
+
+  <div class="section-title">Your Growth Edges</div>
+  <ul>
+    <li>Gives from depletion rather than overflow</li>
+    <li>May use giving as a way to earn belonging or feel valuable</li>
+    <li>Struggles to receive care without deflecting or minimizing it</li>
+    <li>Can over-function for others while under-functioning for yourself</li>
+    <li>Tends to attract imbalanced dynamics — takers who come in crisis but disappear when you need them</li>
+  </ul>
+
+  <div class="section-title">What You Need From Friendship</div>
+  <ul>
+    <li>Friends who initiate — who think of you, check in, remember what matters to you</li>
+    <li>Friends who receive your care without taking it for granted</li>
+    <li>Permission to have needs without fear of being too much</li>
+    <li>A friendship where the energy is genuinely mutual, not structurally one-directional</li>
+  </ul>
+
+  <div class="invitation">"You are not a service. You are a person worth showing up for."</div>
+
+  <div class="prompts">
+    <div class="prompt-card">
+      <div class="prompt-label">Reflection</div>
+      When did you last let someone take care of you fully, without redirecting the attention back to them?
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label">Journal</div>
+      Write about a friendship where you gave more than you received. What kept you giving? What were you hoping for?
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">This Week's Practice</div>
+    In your next close friendship, try this: before you offer anything, pause and ask for something first. Notice what arises. Let it teach you something about where your giving truly comes from.
+  </div>
+</section>
+
+<!-- ABUNDANCE MAGNET -->
+<section class="page arch-page arch-AM">
+  <div class="arch-eyebrow">Archetype Two</div>
+  <h1 class="arch-name">The Abundance Magnet</h1>
+  <div class="arch-tagline">You are soft, open, and genuinely magnetic.</div>
+  <div class="arch-summary">There is something about your presence that makes others want to pour into you. You receive well, which is a rare and beautiful thing. The invitation now is to discover that you are not just a vessel to be filled — you are a woman with gifts to offer.</div>
+
+  <div class="section-title">Your Core Strengths</div>
+  <ul>
+    <li>Naturally receptive — allows others to feel the genuine joy of giving</li>
+    <li>Soft, gentle energy that creates safety for others to open up around you</li>
+    <li>Deeply feeling and emotionally present</li>
+    <li>Often holds a warmth and openness that the world tends to harden away</li>
+    <li>A quiet magnetism — people are drawn to you without you having to try</li>
+  </ul>
+
+  <div class="section-title">Your Growth Edges</div>
+  <ul>
+    <li>Can default to passivity — waiting to be chosen, reached out to, cared for</li>
+    <li>Struggles to initiate — in friendship, in conversation, in conflict repair</li>
+    <li>Can feel dependent on others for energy, direction, or emotional regulation</li>
+    <li>May unconsciously avoid contributing equally out of fear, habit, or uncertainty</li>
+    <li>Sometimes mistakes being cared for with being truly known</li>
+  </ul>
+
+  <div class="section-title">What You Need From Friendship</div>
+  <ul>
+    <li>Friends who gently encourage you to contribute — not to shame, but to activate</li>
+    <li>Friendships with built-in reciprocity so you can practice the art of giving</li>
+    <li>A safe enough space to try initiating and sometimes get it wrong</li>
+    <li>To feel valuable in a friendship, not just loved or cared for</li>
+  </ul>
+
+  <div class="invitation">"Receiving is a gift — but so is giving. You are not a burden. You are a woman with something real to offer."</div>
+
+  <div class="prompts">
+    <div class="prompt-card">
+      <div class="prompt-label">Reflection</div>
+      In your closest friendships — what do you actually contribute? Not what you receive. What do you genuinely bring?
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label">Journal</div>
+      What would it feel like to be the one who shows up first — who initiates, reaches out, makes the plan? Where does the resistance live in your body?
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">This Week's Practice</div>
+    Choose one close friendship this week and be the one who shows up first. Send the message. Make the plan. Bring the thing. Do it without waiting to be asked. Notice what it feels like to give.
+  </div>
+</section>
+
+<!-- MIRROR -->
+<section class="page arch-page arch-MI">
+  <div class="arch-eyebrow">Archetype Three</div>
+  <h1 class="arch-name">The Mirror</h1>
+  <div class="arch-tagline">You see what others miss.</div>
+  <div class="arch-summary">You carry an extraordinary capacity for emotional intelligence — for watching, feeling, understanding, and reflecting. Women feel deeply seen in your presence. What they may not always realize is that you, too, need to be seen — not just for your insight, but for your whole, complicated, entirely human self.</div>
+
+  <div class="section-title">Your Core Strengths</div>
+  <ul>
+    <li>Perceptive and deeply emotionally intelligent</li>
+    <li>Helps others understand themselves with rare clarity</li>
+    <li>Holds complexity with grace — doesn't rush to fix, simplify, or resolve</li>
+    <li>Deeply loyal once trust has been truly established</li>
+    <li>Able to hold space in ways that feel sacred rather than just supportive</li>
+  </ul>
+
+  <div class="section-title">Your Growth Edges</div>
+  <ul>
+    <li>Can over-process — analyzing a dynamic to the point of inaction</li>
+    <li>Holds your own vulnerabilities carefully, sometimes too carefully</li>
+    <li>Often the "wise friend" while quietly feeling unseen yourself</li>
+    <li>Can withhold your emotional world while remaining fully present for others</li>
+    <li>Sometimes struggles to simply be in a friendship without analyzing what it means</li>
+  </ul>
+
+  <div class="section-title">What You Need From Friendship</div>
+  <ul>
+    <li>Friends who ask about you — who turn the mirror back with genuine curiosity</li>
+    <li>Permission to be messy, confused, and not-yet-processed</li>
+    <li>Friendships where you don't have to earn your place through insight or wisdom</li>
+    <li>A friendship where being felt, not just understood, is the goal</li>
+  </ul>
+
+  <div class="invitation">"You are allowed to be the one who needs. Wisdom is not a requirement for belonging."</div>
+
+  <div class="prompts">
+    <div class="prompt-card">
+      <div class="prompt-label">Reflection</div>
+      When was the last time you let a friend truly hold you — not as the wise woman, but as someone who was lost, hurting, or simply uncertain?
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label">Journal</div>
+      What would it mean to be fully known — not just appreciated for your insight, but known in your full complexity? What are you afraid someone would find?
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">This Week's Practice</div>
+    In your next close conversation, lead with what is actually happening for you — not your observations about her, not reflections on the dynamic, but your own raw, unprocessed feeling. Let her hold you, for once.
+  </div>
+</section>
+
+<!-- EXPANDER -->
+<section class="page arch-page arch-EX">
+  <div class="arch-eyebrow">Archetype Four</div>
+  <h1 class="arch-name">The Expander</h1>
+  <div class="arch-tagline">You are made for growth — your own and everyone around you.</div>
+  <div class="arch-summary">Your presence has a quality that activates people, challenges them into more, and opens doors they didn't know were there. The invitation is to learn the art of staying — of slowing down enough to let people actually arrive into the space you've created.</div>
+
+  <div class="section-title">Your Core Strengths</div>
+  <ul>
+    <li>Bold, visionary, and genuinely catalytic</li>
+    <li>Inspires others into their own growth simply by being present</li>
+    <li>Speaks truth when others won't — often exactly what someone needed to hear</li>
+    <li>Creates momentum in friendships and communities with ease</li>
+    <li>Deeply generous with your perspective, your belief in others, and your energy</li>
+  </ul>
+
+  <div class="section-title">Your Growth Edges</div>
+  <ul>
+    <li>Can overwhelm with intensity — going deeper than others are ready for</li>
+    <li>May push people into growth before they've given consent</li>
+    <li>Struggles with the slower, quieter maintenance seasons of friendship</li>
+    <li>Can move past pain or conflict too quickly, expecting others to keep your pace</li>
+    <li>May unconsciously judge those who aren't growing at the same rate</li>
+  </ul>
+
+  <div class="section-title">What You Need From Friendship</div>
+  <ul>
+    <li>Friends who can meet you — who won't shrink from your intensity or silently tolerate it</li>
+    <li>Friendships where you can exhale and not have to be "on"</li>
+    <li>Someone who will tell you when you've moved too fast or pushed too hard</li>
+    <li>Friends who challenge you in return</li>
+  </ul>
+
+  <div class="invitation">"Growth is not always speed. Sometimes the most radical thing you can do is stay."</div>
+
+  <div class="prompts">
+    <div class="prompt-card">
+      <div class="prompt-label">Reflection</div>
+      Is there a friendship you've moved on from that you may have simply outpaced? What would it have meant to slow down and stay?
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label">Journal</div>
+      When you imagine the ideal friendship, what does the pace look like? The quiet? What does it feel like when growth isn't the point — just the being together?
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">This Week's Practice</div>
+    Reach out to a friend with no agenda. No topic to explore, no problem to solve, no growth to catalyze. Simply be together. Let the ordinary be enough.
+  </div>
+</section>
+
+<!-- ANCHOR -->
+<section class="page arch-page arch-AN">
+  <div class="arch-eyebrow">Archetype Five</div>
+  <h1 class="arch-name">The Anchor</h1>
+  <div class="arch-tagline">You are the friend women return to.</div>
+  <div class="arch-summary">The one they trust with the real things. The one whose presence alone makes a room feel safer. Your groundedness is a genuine gift — and the invitation is to let that groundedness include your emotional world, not just your steadiness.</div>
+
+  <div class="section-title">Your Core Strengths</div>
+  <ul>
+    <li>Deeply loyal — one of the most trustworthy archetypes in friendship</li>
+    <li>Provides a felt sense of safety, stability, and calm in others' storms</li>
+    <li>Consistent — shows up the same way across seasons and years</li>
+    <li>Not reactive — brings natural co-regulation to charged situations</li>
+    <li>Often quietly underestimated in your depth — until someone truly earns your trust</li>
+  </ul>
+
+  <div class="section-title">Your Growth Edges</div>
+  <ul>
+    <li>Can be emotionally guarded — steadiness used as protective armor</li>
+    <li>May avoid vulnerability so persistently that genuine closeness becomes difficult to reach</li>
+    <li>Resistant to change within a friendship — can feel threatening rather than inviting</li>
+    <li>May withdraw quietly rather than address tension directly</li>
+    <li>Can create a warmth that is real but never quite lets people all the way in</li>
+  </ul>
+
+  <div class="section-title">What You Need From Friendship</div>
+  <ul>
+    <li>Friends who are patient — who understand your opening takes time and is worth waiting for</li>
+    <li>Friends who make it safe to be emotionally imperfect and uncertain</li>
+    <li>Friends who initiate so you don't have to build every bridge alone</li>
+    <li>Space to feel without having to fix, explain, or resolve it</li>
+  </ul>
+
+  <div class="invitation">"Safety is a gift you give — but true intimacy asks you to be the one who is held."</div>
+
+  <div class="prompts">
+    <div class="prompt-card">
+      <div class="prompt-label">Reflection</div>
+      Is there a friendship where you have been steady and consistently present — but never truly shown up with your own emotional needs? What would it feel like to let her see all of you?
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-label">Journal</div>
+      What does it feel like when someone tries to get close too quickly? What are you protecting? And underneath the protection — what are you actually longing for?
+    </div>
+  </div>
+
+  <div class="action">
+    <div class="action-label">This Week's Practice</div>
+    In your next conversation with a close friend, share something true about how you're feeling before you've fully processed it. Just let her in. Even just a little. Notice what happens.
+  </div>
+</section>
+
+<!-- CONNECTIONS -->
+<section class="page connect">
+  <h2>How the archetypes meet.</h2>
+  <p class="lead">The real work of sisterhood lives in the pairing. These are the complements — the ones that stretch each other toward wholeness.</p>
+
+  <div class="pair">
+    <div class="pair-title">The Abundance Creator &amp; The Anchor</div>
+    <div class="pair-body">The Anchor's steady, loyal presence gives the Creator what she most craves: reliability without having to earn it. Her consistency prevents the Creator from burning out, while the Creator's warmth gradually softens the Anchor's emotional guardedness over time. Giving meets grounded.</div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">The Abundance Creator &amp; The Mirror</div>
+    <div class="pair-body">The Mirror sees the Creator's patterns clearly — including the ones she can't yet see herself. She reflects back the Creator's fullness beyond her generosity. In return, the Creator's warmth creates a space where the Mirror can finally be held rather than always holding. Giving meets seeing.</div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">The Abundance Magnet &amp; The Expander</div>
+    <div class="pair-body">The Expander will not let the Magnet stay passive. She asks the hard question, calls her into herself, and creates conditions where the Magnet must step forward. This can feel challenging — and it is exactly what she needs. In return, the Magnet's soft receptivity gives the Expander a rare space to be seen without judgment. Softness meets activation.</div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">The Abundance Magnet &amp; The Mirror</div>
+    <div class="pair-body">The Mirror helps the Magnet understand her own patterns — gently, carefully, without shame. Her capacity to see beneath the surface helps the Magnet discover what she truly wants beneath her softness. And the Magnet's openness gives the Mirror a nourishing space to simply be. Softness meets insight.</div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">The Mirror &amp; The Anchor</div>
+    <div class="pair-body">The Anchor's steadiness creates the exact container the Mirror needs to slowly open up. No pressure, no intensity — just consistent presence. Over time, the Mirror's emotional intelligence helps the Anchor access feelings she has long kept beneath the surface. Insight meets steadiness.</div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">The Expander &amp; The Mirror</div>
+    <div class="pair-body">The Mirror provides the Expander with genuine, non-reactive reflection. She can keep up with the Expander's depth while slowing her enough to integrate what she's actually learning. The Expander activates; the Mirror integrates. Together they go further than either would alone.</div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">The Expander &amp; The Anchor</div>
+    <div class="pair-body">The Anchor will not be rushed, pushed, or swept away — and this is exactly what the Expander needs. Her steadiness forces a human pace. And the Expander's activation gradually coaxes the Anchor toward vulnerability she would never reach alone. This pairing requires patience from both sides and rewards it richly.</div>
+  </div>
+
+  <div class="friction-note">
+    <strong style="font-family: 'Cormorant Garamond', serif; font-size: 12pt; font-style: italic;">A note on same-archetype friendships.</strong><br>
+    Two Creators give until both are depleted. Two Magnets wait for each other to initiate. Two Mirrors analyze without ever landing. Two Expanders burn each other out. Two Anchors hold space so carefully that neither ever opens. Same-type friendships can feel easeful at first — but without complementary friction, you can miss the growth edges that real sisterhood offers.
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="page close">
+  <h2>Ready to go deeper?</h2>
+  <p>If something in these pages moved you — if you saw yourself or saw someone you love — the work is only beginning.</p>
+  <p>Sisterhood OS is where this work lives. Community circles, co-working, retreats, and deeper programs for the woman ready to build cyclical business and cyclical friendship.</p>
+
+  <div style="margin-top: 30px;">
+    <a href="https://sisterhoodos.com" class="cta primary">Book a Clarity Call</a>
+    <a href="https://sisterhoodos.github.io/friendship-quiz/" class="cta">Take the Quiz Again</a>
+  </div>
+
+  <div class="brand">Sisterhood OS · Bali + Global</div>
+</section>
+
+</body>
+</html>
